@@ -34,7 +34,7 @@ cp -r claude-skills/youtube-script claude-skills/no-ai-writing-signs ~/.claude/s
 
 복사한 뒤 Claude Code를 새로 열면 스킬 목록에 두 개가 보입니다. 특정 프로젝트에서만 쓰려면 프로젝트 안 `.claude/skills/`에 넣어도 됩니다.
 
-두 스킬 모두 `korean-writing` 스킬을 같이 읽도록 적혀 있는데, 그 스킬은 이 저장소에 없습니다. 쓰고 있으면 같은 스킬 폴더에 함께 두세요.
+두 스킬은 다른 스킬 없이 따로 돌아갑니다.
 
 ## youtube-script
 
