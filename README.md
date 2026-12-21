@@ -1,6 +1,6 @@
-# 한국어 글쓰기 스킬
+# 유튜브 원고 스킬
 
-AI 에이전트에서 쓰는 한국어 글쓰기 스킬 두 개를 모아 둔 저장소입니다. SKILL.md 형식이라 Claude Code와 Codex에 같은 폴더를 그대로 넣으면 됩니다.
+유튜브 원고를 쓰는 스킬과 그 원고에서 AI 티를 잡는 스킬을 모아 둔 저장소입니다. 점검 스킬은 블로그나 카톡 같은 다른 한국어 글에도 씁니다. SKILL.md 형식이라 Claude Code와 Codex에 같은 폴더를 그대로 넣으면 됩니다.
 
 youtube-script는 유튜브 대본을 쓰는 스킬입니다. 말로 막 떠든 메모를 주면 그 말을 골라 순서대로 이어서 대본으로 만듭니다.
 
@@ -13,29 +13,29 @@ no-ai-writing-signs는 AI가 쓴 티가 나는 한국어 표현을 찾아 고치
 Claude Code는 `~/.claude/skills/`, Codex는 `~/.agents/skills/`에 넣습니다. 한 프로젝트에서만 쓰려면 프로젝트 안 `.claude/skills/`나 `.agents/skills/`에 넣으세요.
 
 ```
-git clone https://github.com/yoons10251-lab/claude-skills.git
+git clone https://github.com/yoons10251-lab/youtube-script-skills.git
 ```
 
 Windows PowerShell
 
 ```powershell
 # Claude Code
-Copy-Item -Recurse claude-skills\youtube-script, claude-skills\no-ai-writing-signs $HOME\.claude\skills\
+Copy-Item -Recurse youtube-script-skills\youtube-script, youtube-script-skills\no-ai-writing-signs $HOME\.claude\skills\
 
 # Codex
 New-Item -ItemType Directory -Force $HOME\.agents\skills
-Copy-Item -Recurse claude-skills\youtube-script, claude-skills\no-ai-writing-signs $HOME\.agents\skills\
+Copy-Item -Recurse youtube-script-skills\youtube-script, youtube-script-skills\no-ai-writing-signs $HOME\.agents\skills\
 ```
 
 Mac, Linux
 
 ```bash
 # Claude Code
-cp -r claude-skills/youtube-script claude-skills/no-ai-writing-signs ~/.claude/skills/
+cp -r youtube-script-skills/youtube-script youtube-script-skills/no-ai-writing-signs ~/.claude/skills/
 
 # Codex
 mkdir -p ~/.agents/skills
-cp -r claude-skills/youtube-script claude-skills/no-ai-writing-signs ~/.agents/skills/
+cp -r youtube-script-skills/youtube-script youtube-script-skills/no-ai-writing-signs ~/.agents/skills/
 ```
 
 스킬 목록에 안 보이면 Claude Code나 Codex를 다시 여세요.
