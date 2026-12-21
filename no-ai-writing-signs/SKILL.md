@@ -20,8 +20,9 @@ AI 글은 드문 사실을 빼고 흔한 일반론과 칭찬으로 채운다. �
 3. 문장을 하나씩 떼어 catalog에 대 본다. 1부 금지 신호가 한 문장에라도 있으면 그 문장을 다시 쓴다. 2부 반복 제한 표현은 글 전체에서 몇 번 나왔는지 센다.
 4. 스크립트로 한 번 더 거른다.
    ```
-   python -I C:/Users/user/.claude/skills/no-ai-writing-signs/scripts/scan_signs.py 초안.txt
+   python -I <스킬 폴더>/scripts/scan_signs.py 초안.txt
    ```
+   <스킬 폴더>는 이 스킬을 불러올 때 표시되는 Base directory다. 기본 설치 위치는 ~/.claude/skills/no-ai-writing-signs (Windows는 C:/Users/<사용자>/.claude/skills/no-ai-writing-signs)이다.
    [금지]로 찍힌 줄은 고친다. [반복]은 허용 횟수를 넘은 표현을 줄 번호와 함께 모두 보여 주니, 어느 것을 남기고 어느 것을 고칠지 골라 기준 안으로 줄인다. 스크립트는 후보만 잡는다. "역 바로 앞입니다"의 "바로", "직원이 안내해 드립니다"처럼 사람이 주어인 문장은 걸려도 그대로 둔다. 반대로 catalog에 "(눈으로)"라고 적은 신호(셋씩 묶기, 동의어 돌려쓰기, 짝 제목, 작은 표)는 스크립트가 못 잡으니 3번에서 직접 본다.
 5. 다시 쓰고 3~4번을 반복한다. 금지 0건, 반복 제한은 허용 횟수 안일 때 낸다.
 
