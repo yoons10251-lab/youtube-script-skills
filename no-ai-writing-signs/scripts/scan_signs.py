@@ -1,7 +1,7 @@
 """Flag Korean AI-writing signs listed in references/signs-catalog.md.
 
 Usage: python scan_signs.py [--script] FILE   (or pipe text via stdin)
---script: YouTube script mode. Skips C3, C6, C7, R11, R15, R16 (see youtube-script SKILL.md).
+--script: YouTube script mode. Skips C3, C6, C7, K1, R11, R15, R16 (see youtube-script SKILL.md).
 [금지] lines are flagged on any match. [반복] items are flagged only when the count
 goes over the allowed number. Exit code 1 if anything is flagged.
 Hits are candidates; read each sentence and fix the substance.
@@ -71,7 +71,7 @@ BAN_RX = [(name, re.compile(pat, re.M)) for name, pat in BAN]
 LIMIT_RX = [(name, re.compile(pat, re.M), cap, scope) for name, pat, cap, scope in LIMIT]
 
 # --script: 유튜브 대본 모드. youtube-script SKILL.md 'no-ai-writing-signs와 함께 쓰기' 표의 항목을 뺀다.
-SCRIPT_SKIP = {"C3", "C6", "C7", "R11", "R15", "R16"}
+SCRIPT_SKIP = {"C3", "C6", "C7", "K1", "R11", "R15", "R16"}
 
 
 def code(name):
