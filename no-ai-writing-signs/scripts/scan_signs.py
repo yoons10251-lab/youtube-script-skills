@@ -1,6 +1,7 @@
 """Flag Korean AI-writing signs listed in references/signs-catalog.md.
 
-Usage: python scan_signs.py FILE   (or pipe text via stdin)
+Usage: python scan_signs.py [--script] FILE   (or pipe text via stdin)
+--script: YouTube script mode. Skips C3, C6, C7, R11, R15, R16 (see youtube-script SKILL.md).
 [금지] lines are flagged on any match. [반복] items are flagged only when the count
 goes over the allowed number. Exit code 1 if anything is flagged.
 Hits are candidates; read each sentence and fix the substance.
@@ -69,6 +70,13 @@ LIMIT = [
 BAN_RX = [(name, re.compile(pat, re.M)) for name, pat in BAN]
 LIMIT_RX = [(name, re.compile(pat, re.M), cap, scope) for name, pat, cap, scope in LIMIT]
 
+# --script: 유튜브 대본 모드. youtube-script SKILL.md 'no-ai-writing-signs와 함께 쓰기' 표의 항목을 뺀다.
+SCRIPT_SKIP = {"C3", "C6", "C7", "R11", "R15", "R16"}
+
+
+def code(name):
+    return name.split()[0]
+
 # K6 연결어미 뒤 쉼표. 접속부사와 '-고'로 끝나는 흔한 명사는 뺀다.
 CONN = ("고", "며", "지만", "는데", "은데", "인데", "면서", "니까", "어서", "아서", "해서", "여서")
 NOT_CONN = {"그리고", "하지만", "그런데", "그러면서", "그러니까", "광고", "최고", "재고", "참고",
@@ -131,12 +139,19 @@ def rhythm(text):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    text = open(sys.argv[1], encoding="utf-8").read() if len(sys.argv) > 1 else sys.stdin.read()
+    args = sys.argv[1:]
+    skip = SCRIPT_SKIP if "--script" in args else set()
+    args = [a for a in args if a != "--script"]
+    text = open(args[0], encoding="utf-8").read() if args else sys.stdin.read()
     lines = text.splitlines()
     hits = 0
+    if skip:
+        print("(대본 모드: " + " ".join(sorted(skip)) + " 제외)")
 
     for i, line in enumerate(lines, 1):
         for name, rx in BAN_RX:
+            if code(name) in skip:
+                continue
             for m in rx.finditer(line):
                 hits += 1
                 print(f"{i}: [금지 {name}] {m.group(0)!r}  | {line.strip()[:80]}")
@@ -152,6 +167,8 @@ def main():
             p += 1
         para.append(p)
     for name, rx, cap, scope in LIMIT_RX:
+        if code(name) in skip:
+            continue
         groups = defaultdict(list)
         for i, line in enumerate(lines, 1):
             for m in rx.finditer(line):
@@ -165,6 +182,8 @@ def main():
                     print(f"  {i}: {s!r}  | {line.strip()[:80]}")
 
     for msg in rhythm(text):
+        if msg.split()[1] in skip:
+            continue
         hits += 1
         print(msg)
     print(f"-- {hits} flag(s)")
