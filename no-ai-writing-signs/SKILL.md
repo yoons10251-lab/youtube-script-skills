@@ -60,7 +60,7 @@ AI 글은 드문 사실을 빼고 흔한 일반론과 칭찬으로 채운다. �
 
 ## 유튜브 대본
 
-유튜브 롱폼과 쇼츠 대본은 youtube-script 스킬(이 스킬 폴더 옆 `youtube-script/`)과 함께 쓴다. 대본은 입으로 말할 문장이라 C7 자리표시자, C3와 C6 목록·마크다운, R11, R15, R16, K1 일부를 다르게 본다. 기준은 youtube-script SKILL.md의 'no-ai-writing-signs와 함께 쓰기' 표를 따르고, 스캐너는 `--script`를 붙여 돌린다. 나머지 1부 금지는 대본에도 그대로 적용한다.
+유튜브 롱폼과 쇼츠 대본은 youtube-script 스킬(이 스킬 폴더 옆 `youtube-script/`)과 함께 쓴다. 대본은 입으로 말할 문장이라 C7 자리표시자, C3와 C6 목록·마크다운, K1 자문자답, R11, R15, R16을 다르게 본다. 기준은 youtube-script SKILL.md의 'no-ai-writing-signs와 함께 쓰기' 표를 따르고, 스캐너는 `--script`를 붙여 돌린다. 나머지 1부 금지는 대본에도 그대로 적용한다.
 
 ## 과잉 교정 금지
 
