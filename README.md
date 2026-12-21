@@ -1,6 +1,6 @@
-# claude-skills
+# 한국어 글쓰기 스킬
 
-Claude Code에서 쓰는 한국어 글쓰기 스킬 두 개를 모아 둔 저장소입니다.
+AI 에이전트에서 쓰는 한국어 글쓰기 스킬 두 개를 모아 둔 저장소입니다. SKILL.md 형식이라 Claude Code와 Codex에 같은 폴더를 그대로 넣으면 됩니다.
 
 youtube-script는 유튜브 대본을 쓰는 스킬입니다. 말로 막 떠든 메모를 주면 그 말을 골라 순서대로 이어서 대본으로 만듭니다.
 
@@ -8,7 +8,9 @@ no-ai-writing-signs는 AI가 쓴 티가 나는 한국어 표현을 찾아 고치
 
 ## 설치
 
-두 폴더를 Claude Code 스킬 폴더에 같이 넣어야 합니다. youtube-script 점검 단계에 no-ai-writing-signs 규칙과 스캐너가 들어 있기 때문입니다.
+두 폴더를 같은 스킬 폴더에 넣어야 합니다. youtube-script 점검 단계에 no-ai-writing-signs 규칙과 스캐너가 들어 있기 때문입니다.
+
+Claude Code는 `~/.claude/skills/`, Codex는 `~/.agents/skills/`에 넣습니다. 한 프로젝트에서만 쓰려면 프로젝트 안 `.claude/skills/`나 `.agents/skills/`에 넣으세요.
 
 ```
 git clone https://github.com/yoons10251-lab/claude-skills.git
@@ -17,30 +19,40 @@ git clone https://github.com/yoons10251-lab/claude-skills.git
 Windows PowerShell
 
 ```powershell
+# Claude Code
 Copy-Item -Recurse claude-skills\youtube-script, claude-skills\no-ai-writing-signs $HOME\.claude\skills\
+
+# Codex
+New-Item -ItemType Directory -Force $HOME\.agents\skills
+Copy-Item -Recurse claude-skills\youtube-script, claude-skills\no-ai-writing-signs $HOME\.agents\skills\
 ```
 
 Mac, Linux
 
 ```bash
+# Claude Code
 cp -r claude-skills/youtube-script claude-skills/no-ai-writing-signs ~/.claude/skills/
+
+# Codex
+mkdir -p ~/.agents/skills
+cp -r claude-skills/youtube-script claude-skills/no-ai-writing-signs ~/.agents/skills/
 ```
 
-Claude Code를 다시 열면 바로 쓸 수 있습니다.
+스킬 목록에 안 보이면 Claude Code나 Codex를 다시 여세요.
 
 ## youtube-script 쓰는 법
 
-`/youtube-script`라고 치거나 "유튜브 대본 써줘"라고 하면 시작합니다. 주제, 영상 길이, 보는 사람을 알려 주세요. 빠진 게 있으면 Claude가 묻습니다.
+Claude Code에서는 `/youtube-script`, Codex에서는 `$youtube-script`를 치면 시작합니다. "유튜브 대본 써줘"라고만 해도 됩니다. 주제, 영상 길이, 보는 사람을 알려 주세요. 빠진 게 있으면 에이전트가 묻습니다.
 
 메모를 많이 줄수록 내 말투에 가까운 대본이 나옵니다. 친구한테 설명하듯 5분쯤 막 적은 글이나 녹음 받아쓰기를 주세요. 문법은 틀려도 상관없습니다. 메모에 없는 경험은 지어내지 않고 `[내 경험]`으로 비워 둡니다.
 
 내가 직접 말한 영상 자막을 2~3개 주면 말투를 먼저 분석해서 `style.md`에 저장해 두고 다음 대본부터 그 기준에 맞춥니다.
 
-Claude는 흐름과 첫 15초 훅 후보 5개를 먼저 보여 주고 멈춥니다. 그중에서 고르면 한 섹션씩 쓰고 다 쓴 대본은 `scripts/날짜_주제.md`로 저장합니다. 그 뒤에 "이 줄 어색해"라고 하면 그 줄만 다시 씁니다. 촬영하고 실제 자막을 주면 초안과 달라진 말투를 `style.md`에 더합니다.
+에이전트는 흐름과 첫 15초 훅 후보 5개를 먼저 보여 주고 멈춥니다. 그중에서 고르면 한 섹션씩 쓰고 다 쓴 대본은 `scripts/날짜_주제.md`로 저장합니다. 그 뒤에 "이 줄 어색해"라고 하면 그 줄만 다시 씁니다. 촬영하고 실제 자막을 주면 초안과 달라진 말투를 `style.md`에 더합니다.
 
 ## no-ai-writing-signs 쓰는 법
 
-글을 쓰거나 고칠 때 Claude가 알아서 적용합니다. 이미 써 둔 글을 검사하려면 "AI 티 빼줘"라고 하면 됩니다.
+글을 쓰거나 고칠 때 에이전트가 알아서 적용합니다. 이미 써 둔 글을 검사하려면 "AI 티 빼줘"라고 하거나 `/no-ai-writing-signs`(Claude Code), `$no-ai-writing-signs`(Codex)로 부르면 됩니다.
 
 기준은 `references/signs-catalog.md`에 있습니다. 위키백과 "Signs of AI writing" 문서에서 한국어에 맞는 항목을 가져오고 한국어 AI 글에 자주 보이는 문형을 더했습니다. "혁신적" 같은 과장어나 "이 제품은 ~을 제공합니다" 같은 무생물 주어는 한 번도 쓰면 안 되고 "A가 아니라 B" 같은 말은 정해진 횟수까지만 씁니다.
 
