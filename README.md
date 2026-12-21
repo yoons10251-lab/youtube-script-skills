@@ -119,6 +119,6 @@ cat 초안.txt | python scripts/scan_signs.py
 
 스캐너가 잡는 건 후보입니다. "역 바로 앞입니다"의 "바로"나 "직원이 안내해 드립니다"처럼 사람이 주어인 문장은 걸려도 그대로 둡니다. 셋씩 묶기, 동의어 돌려쓰기, 짝 제목, 작은 표처럼 catalog에 "(눈으로)"라고 적은 신호는 스캐너가 못 잡으니 직접 읽어서 봅니다.
 
-### 설치 경로가 다를 때
+### 설치 경로
 
-`no-ai-writing-signs/SKILL.md` 작업 순서 4번에 스캐너 경로가 `C:/Users/user/.claude/skills/no-ai-writing-signs/scripts/scan_signs.py`로 적혀 있습니다. 다른 컴퓨터나 다른 사용자 이름으로 설치했다면 이 줄을 실제 경로로 바꿔 주세요.
+`SKILL.md`에는 스캐너 경로를 `<스킬 폴더>/scripts/scan_signs.py`로 적어 두었습니다. Claude Code가 스킬을 불러올 때 보여 주는 Base directory를 그대로 쓰기 때문에, 어느 컴퓨터나 사용자 이름으로 설치해도 고칠 곳이 없습니다.
