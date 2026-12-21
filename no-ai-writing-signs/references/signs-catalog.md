@@ -9,6 +9,8 @@ Wikipedia:Signs of AI writing(본문, /Style, /Markup, Signs of AI use in commen
 
 scripts/scan_signs.py가 못 잡는 항목에는 "(눈으로)"라고 적었다. 나머지는 스캐너가 후보를 잡는다.
 
+유튜브 대본에서는 C3, C6, C7, R11, R15, R16, K1 일부를 다르게 본다. 기준은 youtube-script SKILL.md의 'no-ai-writing-signs와 함께 쓰기' 표에 있고, 스캐너는 `--script` 옵션으로 C3, C6, C7, R11, R15, R16을 뺀다.
+
 ## 목차
 
 0. 뿌리 원리
